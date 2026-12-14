@@ -116,6 +116,9 @@ jobs:
           test -x "$RUNNER_TEMP/tar/JuxLauncher/bin/JuxLauncher"
 
       - name: Start the installed launcher
+        env:
+          # Сайт считает первые запуски лаунчера, а эта машина не игрок: отметку шлём в закрытый порт
+          JUX_ONLINE_URL: http://127.0.0.1:9/online/
         run: |
           mkdir -p build/smoke
           if [ "$RUNNER_OS" = macOS ]; then
